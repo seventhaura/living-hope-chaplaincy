@@ -8,6 +8,8 @@ partners.html  Partner with us (hospitals + churches), with a contact form
 volunteer.html Volunteer page: what it takes, how to join, and the two volunteer forms
 trainings.html Volunteer chaplain training hub (10 videos + certification quiz); will become a hidden page
 trainings.css  styles used only by trainings.html
+volunteer-log.html  HIDDEN visit log for volunteer chaplains (not linked anywhere; share the direct link)
+volunteer-log.css   styles used only by volunteer-log.html
 styles.css     all styling (colors, fonts, layout, animations)
 script.js      the scroll effects, menu, and section reveals
 images/        logo, tree, and photos (already compressed for the web)
@@ -65,7 +67,7 @@ Search the `.html` files for `data-todo` to find each one.
 
 ## Partner contact form (partners.html)
 
-The form at the bottom of `partners.html` collects: name, organization, role, "I'm reaching out about" (Hospital partnership / Church partnership / Other), email, phone, and message. GitHub Pages can't receive form submissions by itself, so it needs a form service. Until one is connected, submitting shows the thank-you message with a note that nothing was sent.
+The form at the bottom of `partners.html` collects: name, organization, role, "I'm reaching out about" (Hospital partnership / Church partnership / Other), email, and message. GitHub Pages can't receive form submissions by itself, so it needs a form service. Until one is connected, submitting shows the thank-you message with a note that nothing was sent.
 
 Pick one:
 
@@ -80,16 +82,15 @@ Links into this page: `partners.html#hospitals`, `partners.html#churches`, `part
 
 ## Volunteer forms (volunteer.html)
 
-The forms area near the bottom of `volunteer.html` has two tabs. Each tab has a button that opens the form on Cognito in a new tab (this works today), plus a dashed box where the form itself can be embedded.
+The forms area near the bottom of `volunteer.html` has the volunteer application: a button that opens it on Cognito in a new tab (this works today), plus a dashed box where the form itself can be embedded.
 
 | Tab | Section id | Cognito form | Button link (works now) |
 | --- | --- | --- | --- |
 | Join the team | `#join` | form 1, "Volunteer application" (the one on the current /volunteer page) | `https://www.cognitoforms.com/f/EoxqCCvV6kKb1FON8uzxSw/1` |
-| Log a visit | `#log-visit` | form 2, "Volunteer reporting form" (the one on the current hidden /volunteers page) | `https://www.cognitoforms.com/f/EoxqCCvV6kKb1FON8uzxSw/2` |
 
 To embed a form on the page:
 
-1. In `volunteer.html`, find `data-todo="join-form-embed"` (or `log-visit-form-embed`).
+1. In `volunteer.html`, find `data-todo="join-form-embed"`.
 2. Just inside it is a comment with the exact embed code the current site uses, for example:
    ```html
    <script src="https://www.cognitoforms.com/s/EoxqCCvV6kKb1FON8uzxSw"></script>
@@ -98,11 +99,11 @@ To embed a form on the page:
 3. Replace the `<div class="embed-placeholder">…</div>` with that code. If both forms are embedded, include the first `<script src=…>` line only once on the page. The dashed box styling turns itself off once the form loads.
 4. If you swap in a different form, get its code from Cognito (**Publish > Embed > Seamless**) and update the button link to that form's number.
 
-No form yet for one of the tabs? Add the class `is-coming-soon` to its `.embed-slot`, change the placeholder text to "Form coming soon", and remove or hide that tab's button.
+No form yet? Add the class `is-coming-soon` to the `.embed-slot`, change the placeholder text to "Form coming soon", and remove or hide the button.
 
-Links into this page: `volunteer.html#join` and `volunteer.html#log-visit` open the matching tab and scroll to it (the partners page uses `volunteer.html#join`). The page's "Send us a message" button goes to `partners.html?about=other#contact-us`.
+Links into this page: `volunteer.html#join` scrolls to the application (the partners page uses `volunteer.html#join`). The page's "Send us a message" button goes to `partners.html?about=other#contact-us`.
 
-Note: the reporting form used to live on a page that wasn't in the site menu. The "Log a visit" tab makes it reachable from the public volunteer page. That's what was asked for; just be aware anyone can open it.
+Note: the "Log a visit" form was removed from this public page at Pastor Steve's request. Volunteers now log visits on the hidden page `volunteer-log.html` (see below).
 
 ## Trainings page (trainings.html)
 
@@ -119,3 +120,16 @@ The training hub for new volunteers: a welcome, "How it works", 10 training vide
 3. Keep `trainings.html` and `trainings.css` in the repo and share the link directly (`…/trainings.html`). The noindex tag stays. Note: GitHub Pages is public, so anyone with the link can open it; it is hidden, not protected.
 
 To delete the page entirely: do step 1, then delete `trainings.html` and `trainings.css`. Its code in `script.js` (the "Trainings page" block) does nothing on other pages, so it can stay or be removed.
+
+## Hidden volunteer visit log (volunteer-log.html)
+
+Pastor Steve asked for the volunteer "log your visit" form to live on a page hidden from the public.
+
+- **Link to share with volunteers:** `https://seventhaura.com/living-hope-chaplaincy/volunteer-log.html` (or the same file name on the final domain).
+- It is **not linked** from the menu, footer, or any other page, and has `<meta name="robots" content="noindex, nofollow">` so search engines skip it. It is deliberately **not** listed in a `robots.txt`, because that file is public and would reveal the address. On GitHub Pages "hidden" means unlisted, not password-protected: anyone with the link can open it.
+- **The form is a demo.** Submitting checks the required fields and then shows a thank-you with "Demo form: submissions are not connected yet." To make it real, either put a form service endpoint (e.g. Formspree) in `data-endpoint` on `<form id="visit-log-form">` (script.js will POST every field), or replace the form with the Cognito "Volunteer reporting form" embed (form id 2). The existing Cognito form is linked under the submit button as a fallback.
+- Replace the placeholder hospital names in the "Facility" list (`<!-- TODO -->` in the page).
+
+## Contact (no phone)
+
+Living Hope no longer has a phone number and prefers email. All phone numbers, call links and phone icons were removed. Contact buttons and footer links now say "Send us a message" and go to the contact form on `partners.html` (`partners.html?about=other#contact-us`). No public email address is shown yet. If Pastor Steve wants one displayed, add it as a `mailto:` link in the footers.
