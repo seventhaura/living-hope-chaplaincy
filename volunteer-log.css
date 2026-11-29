@@ -1,0 +1,80 @@
+/* Living Hope Chaplaincy — volunteer-log.html only (hidden visit log for volunteer chaplains).
+   Shared header, footer, hero, buttons and fields come from styles.css. */
+.page-hero .btn{animation:fadeUp 1.2s .5s var(--ease) both}
+
+/* Why we log */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 1px 0 rgba(26,39,68,.05),0 14px 30px -24px rgba(26,39,68,.45)}
+.why-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--mist);color:var(--green);margin-bottom:14px}
+.why-icon svg{width:22px;height:22px}
+.why-card h3{font-size:1.45rem;margin:0 0 .3em}
+.why-card p{color:var(--slate);margin:0}
+.privacy-note{margin-top:28px;background:var(--mist);border-left:4px solid var(--green);border-radius:var(--radius);padding:24px 30px}
+.privacy-note h3{font-size:1.5rem;margin:0 0 .5em}
+.privacy-note ul{margin:0;padding-left:1.2em;color:var(--navy)}
+.privacy-note li{margin:.3em 0}
+.privacy-note li::marker{color:var(--green)}
+
+/* Form */
+.follow-note[hidden]{display:none}
+.log-section{background:var(--mist)}
+.log-container{max-width:880px}
+.log-card{background:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);box-shadow:0 1px 0 rgba(26,39,68,.05),var(--shadow)}
+.log-group{border:0;margin:0;padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid rgba(26,39,68,.08);min-width:0;display:grid;gap:16px}
+.log-group legend{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--navy);padding:0;margin-bottom:14px;line-height:1.2}
+.log-group .form-grid{gap:16px 20px}
+.optional{font-weight:400;color:var(--slate);font-size:.9rem}
+.field-hint,.group-hint{margin:0;font-size:.9rem;color:var(--slate)}
+.group-hint{margin-top:-8px}
+.field-label{font-weight:600;font-size:.96rem}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check,.pill,.scale-opt{cursor:pointer}
+.check{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid rgba(26,39,68,.14);background:var(--parchment);transition:border-color .2s,background-color .2s}
+.check input{margin:.25em 0 0;width:17px;height:17px;accent-color:var(--blue);flex:none}
+.check:hover{border-color:var(--blue)}
+.check:has(input:checked){border-color:var(--blue);background:#fff;box-shadow:0 0 0 2px rgba(5,68,164,.15)}
+.check:has(input:focus-visible),.pill:has(input:focus-visible),.scale-opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.yesno{display:flex;gap:10px}
+.pill{position:relative;display:inline-flex}
+.pill input,.scale-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-block;min-width:96px;text-align:center;padding:10px 22px;border-radius:999px;border:1px solid rgba(26,39,68,.18);background:var(--parchment);font-weight:600;transition:background-color .2s,color .2s,border-color .2s}
+.pill:hover span{border-color:var(--blue)}
+.pill input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.scale-opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:14px;border:1px solid rgba(26,39,68,.14);background:var(--parchment);text-align:center;transition:border-color .2s,background-color .2s,color .2s}
+.scale-opt:hover{border-color:var(--blue)}
+.scale-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);font-weight:600;box-shadow:inset 0 0 0 1px rgba(5,68,164,.25)}
+.scale-label{font-size:.88rem;color:var(--slate);line-height:1.25}
+.scale-opt:has(input:checked){background:var(--blue);border-color:var(--blue)}
+.scale-opt:has(input:checked) .scale-label{color:#fff}
+.scale-opt:has(input:checked) .scale-num{background:#fff;box-shadow:none}
+.is-missing .check,.is-missing .pill span,.is-missing .scale-opt,.check-ack.is-missing{border-color:#9b2c2c}
+.ack{margin-bottom:6px}
+.check-ack{background:var(--mist)}
+.log-card .form-error{margin:16px 0 0}
+.log-submit{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
+.log-submit .form-note{margin:0}
+.log-thanks{text-align:center}
+.log-thanks:focus{outline:none}
+.log-thanks img{width:64px;margin:0 auto 12px}
+.log-thanks h3{font-size:clamp(1.8rem,3vw,2.3rem)}
+.log-thanks p{color:var(--slate);max-width:520px;margin-inline:auto}
+.demo-note{font-size:.92rem;background:var(--parchment);border-radius:12px;padding:10px 14px;display:inline-block}
+
+/* Closing */
+.log-closing{padding-top:0;background:var(--mist)}
+.closing-note{text-align:center;max-width:640px;margin:0 auto;padding-top:clamp(28px,4vw,40px);border-top:1px solid rgba(26,39,68,.1)}
+.closing-note h2{font-size:clamp(1.7rem,2.6vw,2.2rem)}
+.closing-note p{color:var(--slate);margin:0}
+.closing-note a{font-weight:600}
+
+@media (max-width:980px){
+  .why-grid{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
+}
+@media (max-width:560px){
+  .check-grid{grid-template-columns:1fr}
+  .scale{grid-template-columns:1fr;gap:8px}
+  .scale-opt{flex-direction:row;justify-content:flex-start;padding:10px 14px;text-align:left}
+  .log-submit .btn{width:100%}
+  .privacy-note{padding:20px 22px}
+}

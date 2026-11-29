@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body class="page-volunteer">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,9 +59,9 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
             Join the team
           </a>
-          <a href="https://www.cognitoforms.com/f/EoxqCCvV6kKb1FON8uzxSw/2" class="switch-btn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3h-4.2A3 3 0 0 0 12 1a3 3 0 0 0-2.8 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1zm-2 14-4-4 1.4-1.4 2.6 2.6 6.6-6.6L18 9z"/></svg>
-            Log a visit
+          <a href="#what-it-takes" class="switch-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM7 12h5v5H7z"/></svg>
+            What it takes
           </a>
         </nav>
       </div>
@@ -166,29 +166,20 @@
       </div>
     </section>
 
-    <!-- 5. Forms: join the team / log a visit -->
+    <!-- 5. Form: join the team -->
     <section class="section forms-section" id="volunteer-forms" aria-labelledby="forms-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Volunteer forms</p>
-          <h2 id="forms-title">Apply, or log a visit</h2>
-          <p>New here? Start with the application. Already serving with us? Log your patient visits.</p>
-        </div>
-
-        <div class="form-tabs" role="tablist" aria-label="Volunteer forms">
-          <button class="form-tab" type="button" role="tab" id="tab-join" aria-controls="join" aria-selected="true">
-            <strong>Join the team</strong><small>For new volunteers</small>
-          </button>
-          <button class="form-tab" type="button" role="tab" id="tab-log-visit" aria-controls="log-visit" aria-selected="false" tabindex="-1">
-            <strong>Log a visit</strong><small>For current volunteers and chaplains</small>
-          </button>
+          <p class="eyebrow">Join the team</p>
+          <h2 id="forms-title">Apply to volunteer</h2>
+          <p>Ready to take the first step? Start with the volunteer application.</p>
         </div>
 
         <div class="form-panels">
           <!-- Panel A: Join the team (volunteer application, Cognito form id 1) -->
-          <section class="form-panel" id="join" role="tabpanel" aria-labelledby="tab-join" tabindex="-1">
+          <section class="form-panel" id="join" aria-label="Volunteer application" tabindex="-1">
             <div class="panel-copy">
-              <p class="eyebrow">Join the team</p>
+              <p class="eyebrow">Step 1</p>
               <h3>Volunteer application</h3>
               <p>The written application is the first step, followed by an interview.</p>
               <a class="btn btn-primary" href="https://www.cognitoforms.com/f/EoxqCCvV6kKb1FON8uzxSw/1" target="_blank" rel="noopener" data-todo="join-form-link">Open the application <span class="sr-only">(opens in a new tab)</span></a>
@@ -212,35 +203,6 @@
               </div>
             </div>
           </section>
-
-          <!-- Panel B: Log a visit (volunteer reporting form, Cognito form id 2) -->
-          <section class="form-panel" id="log-visit" role="tabpanel" aria-labelledby="tab-log-visit" tabindex="-1">
-            <div class="panel-copy">
-              <p class="eyebrow">Log a visit</p>
-              <h3>Volunteer reporting form</h3>
-              <p>Thank you for serving. Please use this form to report on all your patient visits.</p>
-              <a class="btn btn-green" href="https://www.cognitoforms.com/f/EoxqCCvV6kKb1FON8uzxSw/2" target="_blank" rel="noopener" data-todo="log-visit-form-link">Open the reporting form <span class="sr-only">(opens in a new tab)</span></a>
-              <p class="form-note">Opens in a new tab.</p>
-            </div>
-            <div class="embed-slot" data-todo="log-visit-form-embed" data-cognito-form="2">
-              <!--
-                TODO (log a visit form): paste the Cognito embed code here, replacing the placeholder <div> below.
-                This is the code the current site uses for its volunteer reporting form (Cognito form id 2):
-
-                <script src="https://www.cognitoforms.com/s/EoxqCCvV6kKb1FON8uzxSw"></script>
-                <script>Cognito.load("forms", { id: "2" });</script>
-
-                If both forms end up embedded on this page, include the first <script src=...> line only once.
-                If there is no form for this yet, add the class "is-coming-soon" to this .embed-slot and
-                swap the placeholder text for the "Form coming soon" text (see README).
-              -->
-              <div class="embed-placeholder">
-                <img src="images/tree-icon.png" alt="" width="158" height="160" loading="lazy">
-                <p class="embed-title">The reporting form will appear here</p>
-                <p>For now, please use the button to open it in a new tab.</p>
-              </div>
-            </div>
-          </section>
         </div>
       </div>
     </section>
@@ -252,14 +214,10 @@
           <div class="contact-card-copy">
             <p class="eyebrow">Questions?</p>
             <h2 id="contact-title">We'd love to hear from you</h2>
-            <p>Not sure where to start, or have a question about volunteering? Send us a note or give us a call.</p>
+            <p>Not sure where to start, or have a question about volunteering? Send us a note and we'll reply by email.</p>
           </div>
           <div class="contact-card-actions">
             <a class="btn btn-light btn-lg" href="partners.html?about=other#contact-us">Send us a message</a>
-            <a class="phone-card" href="tel:+18329164555">
-              <span class="phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
-              <span><small>Prefer to call?</small><strong>(832) 916-4555</strong></span>
-            </a>
           </div>
         </div>
       </div>
@@ -271,12 +229,12 @@
       <a href="index.html" class="footer-logo" aria-label="Living Hope Chaplaincy, home"><img src="images/lhc-logo.png" alt="Living Hope Chaplaincy" width="900" height="787" loading="lazy"></a>
       <address>
         3700 Southwest Freeway, Houston, TX 77027<br>
-        <a href="tel:+18329164555">(832) 916-4555</a>
+        <a href="partners.html?about=other#contact-us">Send us a message</a>
       </address>
       <p class="copyright">© <span id="year">2026</span> Living Hope Chaplaincy. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

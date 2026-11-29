@@ -46,12 +46,10 @@
   // Static site, so each form posts to its data-endpoint if one is set (e.g. Formspree);
   // otherwise it shows its thank-you state and says nothing was sent.
   // Each form: data-contact-form, data-thanks="<id of thank-you element>", optional data-error="<message>".
-  // A field with data-validate="email-or-phone" accepts either an email address or a phone number.
   var emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   function fieldOk(f) {
     var v = f.value.trim();
     if (v === '') return false;
-    if (f.getAttribute('data-validate') === 'email-or-phone') return emailRe.test(v) || v.replace(/\D/g, '').length >= 7;
     return f.type !== 'email' || emailRe.test(v);
   }
   document.querySelectorAll('form[data-contact-form]').forEach(function (cform) {
@@ -90,7 +88,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); showThanks(); })
         .catch(function () {
           btn.disabled = false; btn.textContent = btnLabel;
-          errBox.textContent = 'Sorry, your message could not be sent. Please try again or call (832) 916-4555.';
+          errBox.textContent = 'Sorry, your message could not be sent. Please try again in a little while.';
           errBox.hidden = false;
         });
     });
@@ -121,8 +119,8 @@
     });
   }
 
-  // Volunteer page: "Join the team" / "Log a visit" tabs. Without JS both panels simply show.
-  // Links to #join or #log-visit (from anywhere on the page or another page) open the right tab.
+  // Tabbed form panels (.form-tab). Not used on any page right now (the volunteer page has one form);
+  // kept so a second tab can be added back. Does nothing when there are no tabs.
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.form-tab'));
   if (tabs.length) {
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
@@ -281,7 +279,7 @@
       });
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).catch(function () {
         var n = qResult.querySelector('.quiz-demo-note');
-        n.textContent = 'Sorry, your answers could not be sent. Please call (832) 916-4555.'; n.hidden = false;
+        n.textContent = 'Sorry, your answers could not be sent. Please try again in a little while.'; n.hidden = false;
       });
     });
     document.getElementById('quiz-retake').addEventListener('click', function () {
@@ -297,6 +295,65 @@
       qResult.hidden = true; qSubmit.hidden = false;
       qResult.querySelector('.quiz-demo-note').hidden = true;
       qs[0].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+
+  // ===== Hidden visit log (volunteer-log.html): demo form. Does nothing on other pages. =====
+  var vlog = document.getElementById('visit-log-form');
+  if (vlog) {
+    var vErr = vlog.querySelector('.form-error');
+    var vThanks = document.getElementById('visit-log-thanks');
+    var vBtn = vlog.querySelector('button[type="submit"]');
+    var followWrap = document.getElementById('vl-follow-wrap');
+    vlog.addEventListener('change', function (e) {
+      if (e.target.name === 'follow_up' && followWrap) followWrap.hidden = e.target.value !== 'Yes';
+      var g = e.target.closest('.is-missing'); if (g) g.classList.remove('is-missing');
+    });
+    vlog.addEventListener('submit', function (e) {
+      e.preventDefault();
+      vErr.hidden = true;
+      var bad = [];
+      vlog.querySelectorAll('input[required]:not([type=radio]):not([type=checkbox]), select[required], textarea[required]').forEach(function (f) {
+        var ok = fieldOk(f) && (f.type !== 'number' || (+f.value >= +(f.min || 0)));
+        f.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok) bad.push(f);
+      });
+      [['care', 'checkbox', vlog.querySelector('.check-grid')], ['follow_up', 'radio', vlog.querySelector('.yesno')], ['wellbeing', 'radio', vlog.querySelector('.scale')]].forEach(function (g) {
+        var ok = !!vlog.querySelector('[name="' + g[0] + '"]:checked');
+        g[2].classList.toggle('is-missing', !ok);
+        if (!ok) bad.push(g[2].querySelector('input'));
+      });
+      var ack = document.getElementById('vl-ack');
+      ack.closest('.check').classList.toggle('is-missing', !ack.checked);
+      if (!ack.checked) bad.push(ack);
+      if (bad.length) {
+        vErr.textContent = 'Please complete the ' + (bad.length === 1 ? 'highlighted field' : bad.length + ' highlighted fields') + ' before submitting.';
+        vErr.hidden = false; bad[0].focus(); return;
+      }
+      if (vlog.querySelector('[name="_gotcha"]').value) return; // likely a bot
+      function done(note) {
+        vlog.hidden = true; vThanks.hidden = false;
+        var n = vThanks.querySelector('.demo-note'); if (n) n.hidden = !note;
+        vThanks.focus();
+        vThanks.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+      }
+      var endpoint = vlog.getAttribute('data-endpoint');
+      if (!endpoint) { done(true); return; }
+      vBtn.disabled = true; vBtn.textContent = 'Sending…';
+      fetch(endpoint, { method: 'POST', body: new FormData(vlog), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); done(false); })
+        .catch(function () {
+          vBtn.disabled = false; vBtn.textContent = 'Submit visit log';
+          vErr.textContent = 'Sorry, your log could not be sent. Please try again in a little while.'; vErr.hidden = false;
+        });
+    });
+    document.getElementById('visit-log-again').addEventListener('click', function () {
+      var keep = [document.getElementById('vl-name').value, document.getElementById('vl-email').value];
+      vlog.reset();
+      document.getElementById('vl-name').value = keep[0]; document.getElementById('vl-email').value = keep[1];
+      if (followWrap) followWrap.hidden = true;
+      vlog.hidden = false; vThanks.hidden = true;
+      document.getElementById('vl-date').focus();
     });
   }
 
